@@ -63,4 +63,9 @@ public class TaskService {
         }
         System.out.println("Task tidak ditemukan.");
     }
+
+    // Getter untuk keperluan Unit Test
+    public List<Task> getTasks() {
+        return tasks;
+    }
 }

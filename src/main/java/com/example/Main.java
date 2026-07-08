@@ -7,6 +7,8 @@ public class Main {
     public static void main(String[] args) {
 
         Scanner input = new Scanner(System.in);
+        TaskService taskService = new TaskService();
+
         int pilihan;
 
         do {
@@ -22,34 +24,51 @@ public class Main {
             System.out.print("Pilih menu: ");
 
             pilihan = input.nextInt();
+            input.nextLine(); // Membersihkan Enter
 
             switch (pilihan) {
+
                 case 1:
-                    System.out.println("Fitur Lihat Task belum dibuat.");
+                    taskService.viewTasks();
                     break;
 
                 case 2:
-                    System.out.println("Fitur Tambah Task belum dibuat.");
+                    System.out.print("Masukkan Judul Task: ");
+                    String title = input.nextLine();
+                    taskService.addTask(title);
                     break;
 
                 case 3:
-                    System.out.println("Fitur Edit Task belum dibuat.");
+                    System.out.print("Masukkan ID Task: ");
+                    int editId = input.nextInt();
+                    input.nextLine();
+
+                    System.out.print("Masukkan Judul Baru: ");
+                    String newTitle = input.nextLine();
+
+                    taskService.editTask(editId, newTitle);
                     break;
 
                 case 4:
-                    System.out.println("Fitur Hapus Task belum dibuat.");
+                    System.out.print("Masukkan ID Task: ");
+                    int deleteId = input.nextInt();
+
+                    taskService.deleteTask(deleteId);
                     break;
 
                 case 5:
-                    System.out.println("Fitur Tandai Selesai belum dibuat.");
+                    System.out.print("Masukkan ID Task: ");
+                    int completeId = input.nextInt();
+
+                    taskService.completeTask(completeId);
                     break;
 
                 case 6:
-                    System.out.println("Terima kasih.");
+                    System.out.println("Terima kasih telah menggunakan Microsoft To Do CLI.");
                     break;
 
                 default:
-                    System.out.println("Menu tidak tersedia.");
+                    System.out.println("Pilihan tidak valid.");
             }
 
         } while (pilihan != 6);

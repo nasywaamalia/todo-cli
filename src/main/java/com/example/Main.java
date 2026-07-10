@@ -7,7 +7,10 @@ public class Main {
     public static void main(String[] args) {
 
         Scanner input = new Scanner(System.in);
-        TaskService taskService = new TaskService();
+
+        // Inisialisasi Repository dan Service
+        TaskRepository repository = new TaskRepositoryImpl();
+        TaskService taskService = new TaskService(repository);
 
         int pilihan;
 
@@ -52,6 +55,7 @@ public class Main {
                 case 4:
                     System.out.print("Masukkan ID Task: ");
                     int deleteId = input.nextInt();
+                    input.nextLine();
 
                     taskService.deleteTask(deleteId);
                     break;
@@ -59,6 +63,7 @@ public class Main {
                 case 5:
                     System.out.print("Masukkan ID Task: ");
                     int completeId = input.nextInt();
+                    input.nextLine();
 
                     taskService.completeTask(completeId);
                     break;

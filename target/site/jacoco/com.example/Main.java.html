@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Main.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">todo-cli</a> &gt; <a href="index.source.html" class="el_package">com.example</a> &gt; <span class="el_source">Main.java</span></div><h1>Main.java</h1><pre class="source lang-java linenums">package com.example;
+
+import java.util.Scanner;
+
+<span class="nc" id="L5">public class Main {</span>
+
+    public static void main(String[] args) {
+
+<span class="nc" id="L9">        Scanner input = new Scanner(System.in);</span>
+
+        // Inisialisasi Repository dan Service
+<span class="nc" id="L12">        TaskRepository repository = new TaskRepositoryImpl();</span>
+<span class="nc" id="L13">        TaskService taskService = new TaskService(repository);</span>
+
+        int pilihan;
+
+        do {
+<span class="nc" id="L18">            System.out.println(&quot;\n==============================&quot;);</span>
+<span class="nc" id="L19">            System.out.println(&quot;      MICROSOFT TO DO&quot;);</span>
+<span class="nc" id="L20">            System.out.println(&quot;==============================&quot;);</span>
+<span class="nc" id="L21">            System.out.println(&quot;1. Lihat Task&quot;);</span>
+<span class="nc" id="L22">            System.out.println(&quot;2. Tambah Task&quot;);</span>
+<span class="nc" id="L23">            System.out.println(&quot;3. Edit Task&quot;);</span>
+<span class="nc" id="L24">            System.out.println(&quot;4. Hapus Task&quot;);</span>
+<span class="nc" id="L25">            System.out.println(&quot;5. Tandai Selesai&quot;);</span>
+<span class="nc" id="L26">            System.out.println(&quot;6. Keluar&quot;);</span>
+<span class="nc" id="L27">            System.out.print(&quot;Pilih menu: &quot;);</span>
+
+<span class="nc" id="L29">            pilihan = input.nextInt();</span>
+<span class="nc" id="L30">            input.nextLine(); // Membersihkan Enter</span>
+
+<span class="nc bnc" id="L32" title="All 7 branches missed.">            switch (pilihan) {</span>
+
+                case 1:
+<span class="nc" id="L35">                    taskService.viewTasks();</span>
+<span class="nc" id="L36">                    break;</span>
+
+                case 2:
+<span class="nc" id="L39">                    System.out.print(&quot;Masukkan Judul Task: &quot;);</span>
+<span class="nc" id="L40">                    String title = input.nextLine();</span>
+<span class="nc" id="L41">                    taskService.addTask(title);</span>
+<span class="nc" id="L42">                    break;</span>
+
+                case 3:
+<span class="nc" id="L45">                    System.out.print(&quot;Masukkan ID Task: &quot;);</span>
+<span class="nc" id="L46">                    int editId = input.nextInt();</span>
+<span class="nc" id="L47">                    input.nextLine();</span>
+
+<span class="nc" id="L49">                    System.out.print(&quot;Masukkan Judul Baru: &quot;);</span>
+<span class="nc" id="L50">                    String newTitle = input.nextLine();</span>
+
+<span class="nc" id="L52">                    taskService.editTask(editId, newTitle);</span>
+<span class="nc" id="L53">                    break;</span>
+
+                case 4:
+<span class="nc" id="L56">                    System.out.print(&quot;Masukkan ID Task: &quot;);</span>
+<span class="nc" id="L57">                    int deleteId = input.nextInt();</span>
+<span class="nc" id="L58">                    input.nextLine();</span>
+
+<span class="nc" id="L60">                    taskService.deleteTask(deleteId);</span>
+<span class="nc" id="L61">                    break;</span>
+
+                case 5:
+<span class="nc" id="L64">                    System.out.print(&quot;Masukkan ID Task: &quot;);</span>
+<span class="nc" id="L65">                    int completeId = input.nextInt();</span>
+<span class="nc" id="L66">                    input.nextLine();</span>
+
+<span class="nc" id="L68">                    taskService.completeTask(completeId);</span>
+<span class="nc" id="L69">                    break;</span>
+
+                case 6:
+<span class="nc" id="L72">                    System.out.println(&quot;Terima kasih telah menggunakan Microsoft To Do CLI.&quot;);</span>
+<span class="nc" id="L73">                    break;</span>
+
+                default:
+<span class="nc" id="L76">                    System.out.println(&quot;Pilihan tidak valid.&quot;);</span>
+            }
+
+<span class="nc bnc" id="L79" title="All 2 branches missed.">        } while (pilihan != 6);</span>
+
+<span class="nc" id="L81">        input.close();</span>
+<span class="nc" id="L82">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

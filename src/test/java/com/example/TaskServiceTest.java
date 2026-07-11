@@ -3,7 +3,6 @@ package com.example;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyInt;
-import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.*;
 
 import java.util.ArrayList;
@@ -30,7 +29,7 @@ public class TaskServiceTest {
         TaskRepository repository = mock(TaskRepository.class);
 
         List<Task> tasks = new ArrayList<>();
-        tasks.add(new Task(1, "Belajar Java"));
+        tasks.add(new Task(1, "Belajar Java", false));
 
         when(repository.getAllTasks()).thenReturn(tasks);
 
@@ -40,7 +39,7 @@ public class TaskServiceTest {
 
         assertEquals("Belajar Mockito", tasks.get(0).getTitle());
 
-        verify(repository).updateTask(eq(0), any(Task.class));
+        verify(repository).updateTask(any(Task.class));
     }
 
     @Test
@@ -49,7 +48,7 @@ public class TaskServiceTest {
         TaskRepository repository = mock(TaskRepository.class);
 
         List<Task> tasks = new ArrayList<>();
-        tasks.add(new Task(1, "Belajar Java"));
+        tasks.add(new Task(1, "Belajar Java", false));
 
         when(repository.getAllTasks()).thenReturn(tasks);
 
@@ -57,7 +56,7 @@ public class TaskServiceTest {
 
         service.deleteTask(1);
 
-        verify(repository).deleteTask(0);
+        verify(repository).deleteTask(1);
     }
 
     @Test
@@ -66,7 +65,7 @@ public class TaskServiceTest {
         TaskRepository repository = mock(TaskRepository.class);
 
         List<Task> tasks = new ArrayList<>();
-        tasks.add(new Task(1, "Belajar Java"));
+        tasks.add(new Task(1, "Belajar Java", false));
 
         when(repository.getAllTasks()).thenReturn(tasks);
 
@@ -76,7 +75,7 @@ public class TaskServiceTest {
 
         assertEquals(true, tasks.get(0).isCompleted());
 
-        verify(repository).updateTask(eq(0), any(Task.class));
+        verify(repository).updateTask(any(Task.class));
     }
 
     @Test
@@ -99,7 +98,7 @@ public class TaskServiceTest {
         TaskRepository repository = mock(TaskRepository.class);
 
         List<Task> tasks = new ArrayList<>();
-        tasks.add(new Task(1, "Belajar Java"));
+        tasks.add(new Task(1, "Belajar Java", false));
 
         when(repository.getAllTasks()).thenReturn(tasks);
 
@@ -116,7 +115,7 @@ public class TaskServiceTest {
         TaskRepository repository = mock(TaskRepository.class);
 
         List<Task> tasks = new ArrayList<>();
-        tasks.add(new Task(1, "Belajar Java"));
+        tasks.add(new Task(1, "Belajar Java", false));
 
         when(repository.getAllTasks()).thenReturn(tasks);
 
@@ -124,7 +123,7 @@ public class TaskServiceTest {
 
         service.editTask(99, "Mockito");
 
-        verify(repository, never()).updateTask(anyInt(), any(Task.class));
+        verify(repository, never()).updateTask(any(Task.class));
     }
 
     @Test
@@ -132,10 +131,7 @@ public class TaskServiceTest {
 
         TaskRepository repository = mock(TaskRepository.class);
 
-        List<Task> tasks = new ArrayList<>();
-        tasks.add(new Task(1, "Belajar Java"));
-
-        when(repository.getAllTasks()).thenReturn(tasks);
+        when(repository.getAllTasks()).thenReturn(new ArrayList<>());
 
         TaskService service = new TaskService(repository);
 
@@ -150,7 +146,7 @@ public class TaskServiceTest {
         TaskRepository repository = mock(TaskRepository.class);
 
         List<Task> tasks = new ArrayList<>();
-        tasks.add(new Task(1, "Belajar Java"));
+        tasks.add(new Task(1, "Belajar Java", false));
 
         when(repository.getAllTasks()).thenReturn(tasks);
 
@@ -158,7 +154,7 @@ public class TaskServiceTest {
 
         service.completeTask(99);
 
-        verify(repository, never()).updateTask(anyInt(), any(Task.class));
+        verify(repository, never()).updateTask(any(Task.class));
     }
 
     @Test
@@ -167,7 +163,7 @@ public class TaskServiceTest {
         TaskRepository repository = mock(TaskRepository.class);
 
         List<Task> tasks = new ArrayList<>();
-        tasks.add(new Task(1, "Belajar Java"));
+        tasks.add(new Task(1, "Belajar Java", false));
 
         when(repository.getAllTasks()).thenReturn(tasks);
 

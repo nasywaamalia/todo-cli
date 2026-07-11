@@ -5,7 +5,6 @@ import java.util.List;
 public class TaskService {
 
     private TaskRepository repository;
-    private int nextId = 1;
 
     public TaskService(TaskRepository repository) {
         this.repository = repository;
@@ -13,7 +12,7 @@ public class TaskService {
 
     // Tambah Task
     public void addTask(String title) {
-        Task task = new Task(nextId++, title);
+        Task task = new Task(title);
         repository.addTask(task);
         System.out.println("Task berhasil ditambahkan.");
     }
@@ -37,12 +36,10 @@ public class TaskService {
     public void editTask(int id, String newTitle) {
         List<Task> tasks = repository.getAllTasks();
 
-        for (int i = 0; i < tasks.size(); i++) {
-            Task task = tasks.get(i);
-
+        for (Task task : tasks) {
             if (task.getId() == id) {
                 task.setTitle(newTitle);
-                repository.updateTask(i, task);
+                repository.updateTask(task);
                 System.out.println("Task berhasil diubah.");
                 return;
             }
@@ -55,9 +52,9 @@ public class TaskService {
     public void deleteTask(int id) {
         List<Task> tasks = repository.getAllTasks();
 
-        for (int i = 0; i < tasks.size(); i++) {
-            if (tasks.get(i).getId() == id) {
-                repository.deleteTask(i);
+        for (Task task : tasks) {
+            if (task.getId() == id) {
+                repository.deleteTask(id);
                 System.out.println("Task berhasil dihapus.");
                 return;
             }
@@ -70,12 +67,10 @@ public class TaskService {
     public void completeTask(int id) {
         List<Task> tasks = repository.getAllTasks();
 
-        for (int i = 0; i < tasks.size(); i++) {
-            Task task = tasks.get(i);
-
+        for (Task task : tasks) {
             if (task.getId() == id) {
                 task.setCompleted(true);
-                repository.updateTask(i, task);
+                repository.updateTask(task);
                 System.out.println("Task selesai.");
                 return;
             }

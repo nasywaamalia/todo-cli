@@ -8,8 +8,8 @@ public interface TaskRepository {
 
     void addTask(Task task);
 
-    void deleteTask(int index);
+    void updateTask(Task task);
 
-    void updateTask(int index, Task task);
+    void deleteTask(int id);
 
 }

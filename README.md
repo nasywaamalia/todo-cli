@@ -7,16 +7,17 @@ Project ini merupakan aplikasi Microsoft To Do sederhana berbasis Command Line I
 
 ## Fitur
 
-- Lihat task
-- Tambah task
-- Edit task
-- Hapus task
-- Tandai task selesai
+- Melihat task
+- Menambahkan task
+- Mengdit task
+- Menghapus task
+- Menandai task sebagai selesai
 
 ## Tools
 
-- Java 17
+- Java
 - Maven
+- MYSQL
 - JUnit 5
 - Mockito
 - JaCoCo
